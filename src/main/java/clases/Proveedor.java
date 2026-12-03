@@ -13,7 +13,8 @@ public class Proveedor {
     private boolean activo;
     private List<Servicio> servicios;
 
-    public Proveedor(String nombre, String telefono, String correo, boolean estado) {
+    public Proveedor(String codigo, String nombre, String telefono, String correo, boolean estado) {
+        this.codigo = codigo;
         this.nombre = nombre;
         this.telefono = telefono;
         this.correo = correo;
@@ -76,6 +77,18 @@ public class Proveedor {
     @Override
     public String toString(){
         return nombre + (activo ? " (Activo)" : " (Inactivo)" );
+    }
+    
+    public void agregarServicio(Servicio servicio){
+        if(servicio == null) return;
+        for(Servicio s: servicios){
+            if(s.getCodigo() != null && s.getCodigo().equals(servicio.getCodigo())){
+                System.out.println("El servicio ya existe.");
+                return;
+            }
+        }
+        servicios.add(servicio);
+        System.out.println("Servicio asignado al proveedor.");
     }
     
 }

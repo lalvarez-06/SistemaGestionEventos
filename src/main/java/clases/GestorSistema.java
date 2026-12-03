@@ -1,6 +1,7 @@
 package clases;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -160,4 +161,56 @@ public class GestorSistema {
         }
         return resultado;
     }
+    
+    public void datosPrecargados(){
+        if(!proveedores.isEmpty() || !eventos.isEmpty()){
+            return;
+        }
+        
+        Proveedor p1 = new Proveedor("PRV-001", "Banquetes Delicias S.A.", "9988-7766", "contacto@delicias.hn", true);
+        Proveedor p2 = new Proveedor("PRV-002", "Sonido e Iluminación Pro", "8877-6655", "info@sonidopro.hn", true);
+        Proveedor p3 = new Proveedor("PRV-003", "Decoraciones Elegancia", "3344-5566", "ventas@elegancia.hn", true);
+        Proveedor p4 = new Proveedor("PRV-004", "Salón Imperial Eventos", "2233-4455", "reservas@imperial.hn", true);
+        
+        Servicio s1 = new Servicio("SRV-001", "Buffet Ejecutivo 3 Tiempos", CategoriaServicio.ALIMENTACION, 350.00, UnidadCobro.POR_INVITADO, true);
+        Servicio s2 = new Servicio("SRV-002", "Alquiler Equipo Audio DJ", CategoriaServicio.SONIDO_LUCES, 1200.00, UnidadCobro.POR_EVENTO, true);
+        Servicio s3 = new Servicio("SRV-003", "Montaje Floral y Centros de Mesa", CategoriaServicio.DECORACION, 4500.00, UnidadCobro.POR_EVENTO, true);
+        Servicio s4 = new Servicio("SRV-004", "Alquiler Salón Principal", CategoriaServicio.LOCAL, 2500.00, UnidadCobro.POR_HORA, true);
+        
+        p1.agregarServicio(s1);
+        p2.agregarServicio(s2);
+        p3.agregarServicio(s3);
+        p4.agregarServicio(s4);
+        
+        proveedores.add(p1);
+        proveedores.add(p2);
+        proveedores.add(p3);
+        proveedores.add(p4);
+        
+        // Evento 1: Confirmado en el mes actual (para verlo de inmediato en la tabla principal)
+        Evento ev1 = new Evento("EVT-001", "Cena Navideña Corporativa", "Inversiones Atlántida", "inversiones@atlantida.com", TipoEvento.CORPORATIVO,
+            LocalDateTime.of(2026, 12, 18, 20, 0), 5, "Palacio Real", 80, EstadoEvento.CONFIRMADO);
+        
+        ev1.agregarLinea(new LineaEvento(s1.getCodigo(), p1.getNombre(), s1.getDescripcion(), s1.getUnidadCobro(), s1.getCostoUnitario(), 80));
+        ev1.agregarLinea(new LineaEvento(s2.getCodigo(), p2.getNombre(), s2.getDescripcion(), s2.getUnidadCobro(), s2.getCostoUnitario(), 5));
+
+        // Evento 2: Cotizado para el próximo mes
+        Evento ev2 = new Evento("EVT-002", "Boda Familia Martínez-López", "Carlos Martínez", "9751-6542", TipoEvento.BODA,
+            LocalDateTime.of(2027, 1, 24, 17, 30), 6, "Hotel Clarion", 120, EstadoEvento.COTIZADO);
+        
+        ev2.agregarLinea(new LineaEvento(s1.getCodigo(), p1.getNombre(), s1.getDescripcion(), s1.getUnidadCobro(), s1.getCostoUnitario(), 120));
+        ev2.agregarLinea(new LineaEvento(s3.getCodigo(), p3.getNombre(), s3.getDescripcion(), s3.getUnidadCobro(), s3.getCostoUnitario(), 1));
+        ev2.agregarLinea(new LineaEvento(s4.getCodigo(), p4.getNombre(), s4.getDescripcion(), s4.getUnidadCobro(), s4.getCostoUnitario(), 6));
+
+        // Evento 3: Cancelado (útil para probar que los reportes y totales lo excluyen)
+        Evento ev3 = new Evento("EVT-003", "Conferencia Anual Tech", "Asociación de Ingenieros", "contacto@ascningenieros.com", TipoEvento.CORPORATIVO,
+            LocalDateTime.of(2026, 12, 22, 11, 15), 4, "Salon de Conferencias Artemisa", 50, EstadoEvento.CANCELADO);
+        
+        ev3.agregarLinea(new LineaEvento(s4.getCodigo(), p4.getNombre(), s4.getDescripcion(), s4.getUnidadCobro(), s4.getCostoUnitario(), 4));
+
+        eventos.add(ev1);
+        eventos.add(ev2);
+        eventos.add(ev3);
+    }
+        
 }

@@ -5,6 +5,7 @@ package clases;
  * @author luisa
  */
 public enum CategoriaServicio {
+    LOCAL("Local"),
     ALIMENTACION("Alimentacion"),
     MOBILIARIO("Mobiliario"),
     DECORACION("Decoracion"),

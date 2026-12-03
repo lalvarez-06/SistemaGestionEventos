@@ -148,4 +148,15 @@ public class Evento {
         return lineas != null && !lineas.isEmpty();
     }
     
+    public void agregarLinea(LineaEvento linea){
+        if(linea == null) return;
+        for(LineaEvento l: lineas){
+            if(l.getCodigoServicio() != null && l.getCodigoServicio().equals(linea.getCodigoServicio())){
+                System.out.println("La linea ya existe.");
+            }
+        }
+        lineas.add(linea);
+        System.out.println("Linea agregada al evento.");
+    }
+    
 }
