@@ -6,6 +6,7 @@ clases\TipoEvento.class
 sistemaGestionEventos\PrimaryController.class
 clases\LineaEvento.class
 clases\UnidadCobro.class
+clases\GestorSistema.class
 clases\Proveedor.class
 module-info.class
 clases\Evento.class

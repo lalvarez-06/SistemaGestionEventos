@@ -71,6 +71,7 @@ public class LineaEvento {
     }
     
     //Metodos
+    
     public double calcularSubtotal(int cantidadInvitados, int horasDuracion){
         double montoBase = unidadCobro.calcularMonto(costoUnitario, cantidadInvitados, horasDuracion);
         if(unidadCobro == UnidadCobro.POR_INVITADO){
