@@ -187,7 +187,7 @@ public class GestorSistema {
         proveedores.add(p3);
         proveedores.add(p4);
         
-        // Evento 1: Confirmado en el mes actual (para verlo de inmediato en la tabla principal)
+        // Evento 1: Confirmado en el mes actual
         Evento ev1 = new Evento("EVT-001", "Cena Navideña Corporativa", "Inversiones Atlántida", "inversiones@atlantida.com", TipoEvento.CORPORATIVO,
             LocalDateTime.of(2026, 12, 18, 20, 0), 5, "Palacio Real", 80, EstadoEvento.CONFIRMADO);
         
@@ -202,7 +202,7 @@ public class GestorSistema {
         ev2.agregarLinea(new LineaEvento(s3.getCodigo(), p3.getNombre(), s3.getDescripcion(), s3.getUnidadCobro(), s3.getCostoUnitario(), 1));
         ev2.agregarLinea(new LineaEvento(s4.getCodigo(), p4.getNombre(), s4.getDescripcion(), s4.getUnidadCobro(), s4.getCostoUnitario(), 6));
 
-        // Evento 3: Cancelado (útil para probar que los reportes y totales lo excluyen)
+        // Evento 3: Cancelado
         Evento ev3 = new Evento("EVT-003", "Conferencia Anual Tech", "Asociación de Ingenieros", "contacto@ascningenieros.com", TipoEvento.CORPORATIVO,
             LocalDateTime.of(2026, 12, 22, 11, 15), 4, "Salon de Conferencias Artemisa", 50, EstadoEvento.CANCELADO);
         
