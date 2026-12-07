@@ -6,8 +6,8 @@ package clases;
  */
 public enum EstadoEvento {
     
-    COTIZADO("Activo"),
-    CONFIRMADO("Inactivo"),
+    COTIZADO("Inactivo"),
+    CONFIRMADO("Activo"),
     REALIZADO("Realizado"),
     CANCELADO("Cancelado");
     
