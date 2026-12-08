@@ -72,12 +72,12 @@ public class LineaEvento {
     
     //Metodos
     
-    public double calcularSubtotal(int cantidadInvitados, int horasDuracion){
-        double montoBase = unidadCobro.calcularMonto(costoUnitario, cantidadInvitados, horasDuracion);
-        if(unidadCobro == UnidadCobro.POR_INVITADO){
-            return montoBase;
-        }
-        return montoBase * cantidad;
+    public int cantidadFacturada(int cantidadInvitados, int horasDuracion) {
+        return unidadCobro.cantidadFacturada(cantidadInvitados, horasDuracion, cantidad);
+    }
+
+    public double calcularSubtotal(int cantidadInvitados, int horasDuracion) {
+        return unidadCobro.calcularMonto(costoUnitario, cantidadInvitados, horasDuracion, cantidad);
     }
 
     @Override
