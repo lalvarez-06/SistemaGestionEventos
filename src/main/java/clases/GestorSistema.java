@@ -167,15 +167,14 @@ public class GestorSistema {
             return;
         }
         
-        Proveedor p1 = new Proveedor("PRV-001", "Banquetes Delicias S.A.", "9988-7766", "contacto@delicias.hn", true);
-        Proveedor p2 = new Proveedor("PRV-002", "Sonido e Iluminación Pro", "8877-6655", "info@sonidopro.hn", true);
-        Proveedor p3 = new Proveedor("PRV-003", "Decoraciones Elegancia", "3344-5566", "ventas@elegancia.hn", true);
-        Proveedor p4 = new Proveedor("PRV-004", "Salón Imperial Eventos", "2233-4455", "reservas@imperial.hn", true);
-        
-        Servicio s1 = new Servicio("SRV-001", "Buffet Ejecutivo 3 Tiempos", CategoriaServicio.ALIMENTACION, 350.00, UnidadCobro.POR_INVITADO, true);
-        Servicio s2 = new Servicio("SRV-002", "Alquiler Equipo Audio DJ", CategoriaServicio.SONIDO_LUCES, 1200.00, UnidadCobro.POR_EVENTO, true);
-        Servicio s3 = new Servicio("SRV-003", "Montaje Floral y Centros de Mesa", CategoriaServicio.DECORACION, 4500.00, UnidadCobro.POR_EVENTO, true);
-        Servicio s4 = new Servicio("SRV-004", "Alquiler Salón Principal", CategoriaServicio.LOCAL, 2500.00, UnidadCobro.POR_HORA, true);
+        ev1.agregarLinea(new LineaEvento(s1.getCodigo(), p1.getNombre(), s1.getDescripcion(), s1.getUnidadCobro(), s1.getCostoUnitario(), 1));
+        ev1.agregarLinea(new LineaEvento(s2.getCodigo(), p2.getNombre(), s2.getDescripcion(), s2.getUnidadCobro(), s2.getCostoUnitario(), 1));
+
+        ev2.agregarLinea(new LineaEvento(s1.getCodigo(), p1.getNombre(), s1.getDescripcion(), s1.getUnidadCobro(), s1.getCostoUnitario(), 1));
+        ev2.agregarLinea(new LineaEvento(s3.getCodigo(), p3.getNombre(), s3.getDescripcion(), s3.getUnidadCobro(), s3.getCostoUnitario(), 1));
+        ev2.agregarLinea(new LineaEvento(s4.getCodigo(), p4.getNombre(), s4.getDescripcion(), s4.getUnidadCobro(), s4.getCostoUnitario(), 1));
+
+        ev3.agregarLinea(new LineaEvento(s4.getCodigo(), p4.getNombre(), s4.getDescripcion(), s4.getUnidadCobro(), s4.getCostoUnitario(), 1));
         
         p1.agregarServicio(s1);
         p2.agregarServicio(s2);
