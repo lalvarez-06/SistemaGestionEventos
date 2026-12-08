@@ -1,10 +1,20 @@
 package clases;
 
+import clases.CategoriaServicio;
+import clases.EstadoEvento;
+import clases.Evento;
+import clases.LineaEvento;
+import clases.Proveedor;
+import clases.Servicio;
+import clases.TipoEvento;
+import clases.UnidadCobro;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  *
@@ -211,6 +221,86 @@ public class GestorSistema {
         eventos.add(ev1);
         eventos.add(ev2);
         eventos.add(ev3);
+    }
+    
+    
+    
+    
+    
+    
+    
+    public static class ResumenTipoEvento {
+    private final TipoEvento tipoEvento;
+    private final int cantidadEventos;
+    private final double montoTotal;
+    private final double costoPromedio;
+
+    public ResumenTipoEvento(TipoEvento tipoEvento, int cantidadEventos, double montoTotal, double costoPromedio) {
+        this.tipoEvento = tipoEvento;
+        this.cantidadEventos = cantidadEventos;
+        this.montoTotal = montoTotal;
+        this.costoPromedio = costoPromedio;
+    }
+
+    public TipoEvento getTipoEvento(){
+        return tipoEvento;
+    }
+    public int getCantidadEventos(){
+        return cantidadEventos;
+    }
+    public double getMontoTotal(){
+        return montoTotal;
+    }
+    public double getCostoPromedio(){
+        return costoPromedio;
+    }
+    
+    }
+
+    public List<Evento> obtenerEventosPorRango(LocalDate inicio, LocalDate fin) {
+        List<Evento> filtrados = new ArrayList<>();
+        for (Evento ev : eventos) {
+            if (ev != null && ev.getFechaHoraInicio() != null) {
+                LocalDate fecha = ev.getFechaHoraInicio().toLocalDate();
+                if (!fecha.isBefore(inicio) && !fecha.isAfter(fin)) {
+                    filtrados.add(ev);
+                }
+            }
+        }
+        return filtrados;
+    }
+
+    public double calcularMontoTotalEventos(List<Evento> listaEventos) {
+        double total = 0.0;
+        for (Evento ev : listaEventos) {
+            if (ev != null) {
+                if(ev.getEstado() == EstadoEvento.CANCELADO){
+                    continue;
+                }
+                total += ev.calcularTotal();
+            }
+        }
+        return total;
+    }
+
+    public List<ResumenTipoEvento> generarReportePorTipo(LocalDate inicio, LocalDate fin) {
+        List<Evento> base = obtenerEventosPorRango(inicio, fin);
+
+        Map<TipoEvento, List<Evento>> agrupados = new EnumMap<>(TipoEvento.class);
+        for (Evento ev : base) {
+            if (ev != null && ev.getTipoEvento() != null) {
+                agrupados.computeIfAbsent(ev.getTipoEvento(), k -> new ArrayList<>()).add(ev);
+            }
+        }
+
+        List<ResumenTipoEvento> resultado = new ArrayList<>();
+        for (Map.Entry<TipoEvento, List<Evento>> entry : agrupados.entrySet()) {
+            int cantidad = entry.getValue().size();
+            double monto = calcularMontoTotalEventos(entry.getValue());
+            double promedio = cantidad > 0 ? monto / cantidad : 0.0;
+            resultado.add(new ResumenTipoEvento(entry.getKey(), cantidad, monto, promedio));
+        }
+        return resultado;
     }
         
 }

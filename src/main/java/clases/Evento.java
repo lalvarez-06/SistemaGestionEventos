@@ -153,6 +153,7 @@ public class Evento {
         for(LineaEvento l: lineas){
             if(l.getCodigoServicio() != null && l.getCodigoServicio().equals(linea.getCodigoServicio())){
                 System.out.println("La linea ya existe.");
+                return;
             }
         }
         lineas.add(linea);

@@ -1,16 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Button?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemaGestionEventos.SecondaryController">
-    <children>
-        <Label text="Secondary View" />
-        <Button fx:id="secondaryButton" text="Switch to Primary View" onAction="#switchToPrimary" />
-    </children>
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-</VBox>
+
+<Pane prefHeight="506.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sistemaGestionEventos.ReporteriaController">
+   <children>
+      <TabPane fx:id="tabPaneReportes" layoutY="107.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab text="Reporte por Fecha">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="392.0" prefWidth="600.0">
+                     <children>
+                        <TableView fx:id="tablaEventosFecha" layoutX="15.0" layoutY="78.0" prefHeight="200.0" prefWidth="571.0">
+                          <columns>
+                            <TableColumn fx:id="colNombreEvento" prefWidth="244.0" text="Evento" />
+                            <TableColumn fx:id="colFechaEvento" minWidth="8.0" prefWidth="167.0" text="Fecha" />
+                              <TableColumn fx:id="colCostoEvento" prefWidth="159.0" text="Costo" />
+                          </columns>
+                        </TableView>
+                        <Label fx:id="lblPeriodo" layoutX="286.0" layoutY="14.0" text="Label" />
+                        <Label layoutX="27.0" layoutY="294.0" text="Cantidad de Eventos: " />
+                        <Label layoutX="27.0" layoutY="318.0" text="Monto Facturado: " />
+                        <Label fx:id="lblCantidadEventos" layoutX="149.0" layoutY="294.0" text="Label" />
+                        <Label fx:id="lblMontoFacturado" layoutX="149.0" layoutY="318.0" text="Label" />
+                        <Label fx:id="lblMensajeVacio" layoutX="286.0" layoutY="53.0" text="Label" />
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+          <Tab text="Reporte por Tipo de Evento">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <TableView fx:id="tablaPorTipo" layoutX="22.0" layoutY="96.0" prefHeight="267.0" prefWidth="559.0">
+                          <columns>
+                            <TableColumn fx:id="colTipoEvento" prefWidth="207.0" text="Tipo de Evento" />
+                            <TableColumn fx:id="colCantidadTipo" minWidth="4.0" prefWidth="110.0" text="Cantidad" />
+                              <TableColumn fx:id="colMontoTipo" prefWidth="118.0" text="Monto" />
+                              <TableColumn fx:id="colPromedioTipo" prefWidth="123.0" text="Promedio" />
+                          </columns>
+                        </TableView>
+                        <Label layoutX="288.0" layoutY="24.0" text="Label" />
+                        <Label fx:id="lb" layoutX="288.0" layoutY="56.0" text="Label" />
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+      <Label layoutX="69.0" layoutY="34.0" text="Fecha de inicio:" />
+      <Label layoutX="69.0" layoutY="63.0" text="Fecha final:" />
+      <DatePicker fx:id="dpFechaInicio" layoutX="158.0" layoutY="30.0" />
+      <DatePicker fx:id="dpFechaFin" layoutX="158.0" layoutY="59.0" />
+      <Button layoutX="427.0" layoutY="30.0" mnemonicParsing="false" onAction="#generarReporte" text="Generar Reporte" />
+      <Button layoutX="427.0" layoutY="59.0" mnemonicParsing="false" onAction="#volver" text="Volver" />
+   </children>
+</Pane>
