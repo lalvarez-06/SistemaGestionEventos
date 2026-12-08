@@ -51,7 +51,7 @@ public class PrimaryController {
     private GestorSistema gestor;
     private DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private String pantallaDetalle = "detalleEvento";
+    private String pantallaDetalle = "registroEvento";
     private String pantallaRegistroEvento = "registroEvento";
     private String pantallaProveedores = "proveedores";
     private String pantallaReporteria = "secondary";
