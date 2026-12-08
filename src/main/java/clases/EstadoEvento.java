@@ -5,12 +5,12 @@ package clases;
  * @author luisa
  */
 public enum EstadoEvento {
-    
-    COTIZADO("Inactivo"),
-    CONFIRMADO("Activo"),
+
+    COTIZADO("Cotizado"),
+    CONFIRMADO("Confirmado"),
     REALIZADO("Realizado"),
     CANCELADO("Cancelado");
-    
+
     private final String etiqueta;
 
     EstadoEvento(String etiqueta) {
@@ -25,5 +25,5 @@ public enum EstadoEvento {
     public String toString() {
         return etiqueta;
     }
-    
+
 }
