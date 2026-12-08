@@ -164,6 +164,8 @@ public class RegistroEventoController {
         dpFecha.setValue(LocalDate.now());
         txtHora.setText("18:00");
         txtCantidad.setText("1");
+        txtHoras.setText("4");
+
     }
 
     private void cargarEvento() {
@@ -221,7 +223,7 @@ public class RegistroEventoController {
 
     private void ajustarCantidad() {
         Servicio servicio = cbServicio.getValue();
-        if (servicio != null && servicio.getUnidadCobro() == UnidadCobro.POR_INVITADO) {
+        if (servicio != null && !servicio.getUnidadCobro().usaCantidad()) {
             txtCantidad.setText("1");
             txtCantidad.setDisable(true);
         } else {
@@ -247,9 +249,9 @@ public class RegistroEventoController {
 
         LineaEvento existente = buscarLinea(servicio.getCodigo());
         if (existente != null) {
-            if (servicio.getUnidadCobro() == UnidadCobro.POR_INVITADO) {
+            if (!servicio.getUnidadCobro().usaCantidad()) {
                 mostrarMensaje(Alert.AlertType.INFORMATION, "Servicio repetido",
-                        "Este servicio ya está agregado al evento. Se cobra por invitado, así que no tiene cantidad que modificar.");
+                        "Este servicio ya está agregado al evento. Se cobra por invitado o por hora, así que no tiene cantidad que modificar.");
                 return;
             }
             Alert pregunta = new Alert(Alert.AlertType.CONFIRMATION);
@@ -301,13 +303,7 @@ public class RegistroEventoController {
     }
 
     private int cantidadFacturada(LineaEvento linea) {
-        if (linea.getUnidadCobro() == UnidadCobro.POR_INVITADO) {
-            return leerEntero(txtInvitados);
-        }
-        if (linea.getUnidadCobro() == UnidadCobro.POR_HORA) {
-            return leerEntero(txtHoras) * linea.getCantidad();
-        }
-        return linea.getCantidad();
+        return linea.cantidadFacturada(leerEntero(txtInvitados), leerEntero(txtHoras));
     }
 
     @FXML
