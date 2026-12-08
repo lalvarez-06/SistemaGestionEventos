@@ -25,12 +25,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-/**
- * Pantalla de proveedores y catalogo: a la izquierda los proveedores, a la
- * derecha los productos o servicios del proveedor seleccionado. Permite agregar,
- * consultar, modificar y dar de baja (o reactivar) ambos. Las reglas de negocio
- * estan en GestorSistema; este controlador solo coordina la pantalla.
- */
+
 public class ProveedoresController {
 
     @FXML
@@ -95,7 +90,6 @@ public class ProveedoresController {
         cargarProveedores();
     }
 
-    // ---------------------------------------------------------------- configuracion
 
     private void configurarTablaProveedores() {
         colPrvCodigo.setCellValueFactory(datos -> new SimpleStringProperty(datos.getValue().getCodigo()));
@@ -147,8 +141,6 @@ public class ProveedoresController {
             }
         });
     }
-
-    // ---------------------------------------------------------------- carga de datos
 
     private void cargarProveedores() {
         Proveedor anterior = proveedorSeleccionado();
@@ -226,8 +218,6 @@ public class ProveedoresController {
                 + " (" + serviciosActivos + " activos)");
     }
 
-    // ---------------------------------------------------------------- acciones: proveedores
-
     @FXML
     private void nuevoProveedor() {
         FormularioProveedorController formulario = abrirFormulario("formularioProveedor", "Nuevo proveedor",
@@ -283,8 +273,6 @@ public class ProveedoresController {
             mostrarMensaje(Alert.AlertType.ERROR, "Error", "Ocurrió un problema inesperado. Intente de nuevo.");
         }
     }
-
-    // ---------------------------------------------------------------- acciones: servicios
 
     @FXML
     private void nuevoServicio() {
@@ -359,12 +347,7 @@ public class ProveedoresController {
         }
     }
 
-    // ---------------------------------------------------------------- utilidades
 
-    /**
-     * Abre un formulario FXML en una ventana modal y espera a que se cierre.
-     * Devuelve su controlador para consultar el resultado, o null si no se pudo abrir.
-     */
     private <T> T abrirFormulario(String fxml, String titulo, Consumer<T> preparar) {
         try {
             FXMLLoader cargador = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
