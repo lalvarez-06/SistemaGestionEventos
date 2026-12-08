@@ -2,6 +2,8 @@ C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\module-info.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\Servicio.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\TipoEvento.java
+C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\GuardadoPersistente.java
+C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\sistemaGestionEventos\ProveedoresController.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\sistemaGestionEventos\SecondaryController.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\Proveedor.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\EstadoEvento.java
@@ -9,7 +11,10 @@ C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\CategoriaServicio.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\LineaEvento.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\GestorArchivos.java
+C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\sistemaGestionEventos\RegistroEventoController.java
+C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\sistemaGestionEventos\FormularioProveedorController.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\sistemaGestionEventos\PrimaryController.java
+C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\sistemaGestionEventos\FormularioServicioController.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\Evento.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\clases\UnidadCobro.java
 C:\Users\luisa\Documents\NetBeansProjects\POO\III Parcial\SistemaGestionEventos\src\main\java\sistemaGestionEventos\App.java

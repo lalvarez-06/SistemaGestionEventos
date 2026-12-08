@@ -21,7 +21,7 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Stage;
+import java.util.Locale;
 
 /**
  *
@@ -45,6 +45,8 @@ public class ReporteriaController {
     @FXML private Label lblMontoFacturado;
 
     //Reporte por tipo de evento
+    @FXML private Label lblPeriodoTipo;
+    @FXML private Label lblResumenTipo;
     @FXML private TableView<GestorSistema.ResumenTipoEvento> tablaPorTipo;
     @FXML private TableColumn<GestorSistema.ResumenTipoEvento, TipoEvento> colTipoEvento;
     @FXML private TableColumn<GestorSistema.ResumenTipoEvento, Integer> colCantidadTipo;
@@ -78,6 +80,13 @@ public class ReporteriaController {
         colCantidadTipo.setCellValueFactory(new PropertyValueFactory<>("cantidadEventos"));
         colMontoTipo.setCellValueFactory(new PropertyValueFactory<>("montoTotal"));
         colPromedioTipo.setCellValueFactory(new PropertyValueFactory<>("costoPromedio"));
+        
+        lblPeriodo.setText("Seleccione un rango de fechas y pulse Generar Reporte.");
+        lblCantidadEventos.setText("0");
+        lblMontoFacturado.setText(formatoMonto(0));
+        
+        lblPeriodoTipo.setText("Seleccione un rango de fechas y pulse Generar Reporte.");
+        lblResumenTipo.setText("");
 
         ocultarAvisoVacio();
     }
@@ -111,10 +120,13 @@ public class ReporteriaController {
             if (pestanaActiva == 0) {
                 tablaEventosFecha.setItems(FXCollections.observableArrayList(eventosRango));
                 lblCantidadEventos.setText(String.valueOf(eventosRango.size()));
-                lblMontoFacturado.setText(String.format("%.2f", gestor.calcularMontoTotalEventos(eventosRango)));
+                lblMontoFacturado.setText(formatoMonto(gestor.calcularMontoTotalEventos(eventosRango)));
             } else {
                 List<GestorSistema.ResumenTipoEvento> resumenTipos = gestor.generarReportePorTipo(inicio, fin);
                 tablaPorTipo.setItems(FXCollections.observableArrayList(resumenTipos));
+                tablaPorTipo.setItems(FXCollections.observableArrayList(resumenTipos));
+                lblPeriodoTipo.setText("Período consultado: " + inicio.format(formatoFecha) + " al " + fin.format(formatoFecha));
+                lblResumenTipo.setText("Tipos de evento encontrados: " + resumenTipos.size());
             }
 
         } catch (Exception e) {
@@ -145,7 +157,10 @@ public class ReporteriaController {
         tablaPorTipo.setManaged(false);
 
         lblCantidadEventos.setText("0");
-        lblMontoFacturado.setText("0.00");
+        lblMontoFacturado.setText(formatoMonto(0));
+        
+        lblPeriodoTipo.setText("");
+        lblResumenTipo.setText("");
     }
 
     private void ocultarAvisoVacio() {
@@ -166,5 +181,9 @@ public class ReporteriaController {
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();
+    }
+    
+    private String formatoMonto(double monto) {
+        return String.format(Locale.US, "L %,.2f", monto);
     }
 }
