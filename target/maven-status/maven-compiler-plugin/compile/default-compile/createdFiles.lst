@@ -23,6 +23,7 @@ sistemaGestionEventos\PrimaryController.class
 sistemaGestionEventos\ProveedoresController$1.class
 clases\LineaEvento.class
 clases\UnidadCobro.class
+sistemaGestionEventos\Launcher.class
 sistemaGestionEventos\FormularioServicioController.class
 clases\UnidadCobro$1.class
 clases\Evento.class
