@@ -13,12 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-/**
- * Formulario (ventana modal) para registrar o modificar un producto o servicio
- * del catalogo de un proveedor. Las reglas de validacion viven en Servicio y
- * GestorSistema; aqui solo se convierte el texto del costo a numero y se
- * muestran los mensajes.
- */
+
 public class FormularioServicioController {
 
     // Valores de ejemplo para mostrar como se calcularia el monto de cada unidad de cobro
@@ -65,7 +60,6 @@ public class FormularioServicioController {
         actualizarAyuda();
     }
 
-    /** Prepara el formulario para agregar un servicio al catalogo del proveedor. */
     public void prepararNuevo(Proveedor dueño) {
         proveedor = dueño;
         servicio = null;
@@ -76,8 +70,6 @@ public class FormularioServicioController {
         lblNotaEdicion.setVisible(false);
         lblNotaEdicion.setManaged(false);
     }
-
-    /** Prepara el formulario para modificar un servicio existente (el codigo no se cambia). */
     public void prepararEdicion(Servicio existente) {
         servicio = existente;
         proveedor = gestor.buscarProveedorDeServicio(existente);
@@ -97,7 +89,6 @@ public class FormularioServicioController {
         return guardado;
     }
 
-    /** Servicio que se creo o modifico (null si el usuario cancelo). */
     public Servicio getServicio() {
         return guardado ? servicio : null;
     }
@@ -132,10 +123,6 @@ public class FormularioServicioController {
         cerrar();
     }
 
-    /**
-     * Convierte el texto del costo a numero. Acepta un prefijo "L" o "Lps." y comas
-     * como separador de miles (1,200.50). Los decimales van con punto y son maximo dos.
-     */
     private double leerCosto() throws IllegalArgumentException {
         String texto = (txtCosto.getText() == null) ? "" : txtCosto.getText().trim();
         texto = texto.replaceAll("(?i)^(lps\\.?|l\\.?)\\s*", "");
