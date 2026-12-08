@@ -6,9 +6,30 @@ package clases;
  */
 
 public enum UnidadCobro {
-    POR_INVITADO("Por Invitado"),
-    POR_EVENTO("Por Evento"),
-    POR_HORA("Por Hora");
+
+    POR_INVITADO("Por Invitado") {
+        @Override
+        public int cantidadFacturada(int invitados, int horas, int cantidadLinea) {
+            return invitados;
+        }
+    },
+    POR_EVENTO("Por Evento") {
+        @Override
+        public int cantidadFacturada(int invitados, int horas, int cantidadLinea) {
+            return cantidadLinea;
+        }
+
+        @Override
+        public boolean usaCantidad() {
+            return true;
+        }
+    },
+    POR_HORA("Por Hora") {
+        @Override
+        public int cantidadFacturada(int invitados, int horas, int cantidadLinea) {
+            return horas;
+        }
+    };
 
     private final String etiqueta;
 
@@ -20,17 +41,16 @@ public enum UnidadCobro {
         return etiqueta;
     }
 
-    public double calcularMonto(double costoUnitario, int cantidadInvitados, int horasDuracion) {
-        switch(this){
-            case POR_INVITADO:
-                return costoUnitario * cantidadInvitados;
-            case POR_EVENTO:
-                return costoUnitario;
-            case POR_HORA:
-                return costoUnitario * horasDuracion;
-            default:
-                return 0.0;
-        }
+    /** Unidades que se multiplican por el costo unitario según la forma de cobro. */
+    public abstract int cantidadFacturada(int invitados, int horas, int cantidadLinea);
+
+    /** Solo POR_EVENTO permite que el usuario escriba una cantidad. */
+    public boolean usaCantidad() {
+        return false;
+    }
+
+    public double calcularMonto(double costoUnitario, int invitados, int horas, int cantidadLinea) {
+        return costoUnitario * cantidadFacturada(invitados, horas, cantidadLinea);
     }
 
     @Override
