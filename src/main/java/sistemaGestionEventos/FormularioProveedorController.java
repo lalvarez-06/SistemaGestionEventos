@@ -8,11 +8,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-/**
- * Formulario (ventana modal) para registrar o modificar un proveedor.
- * Las reglas de validacion viven en Proveedor y GestorSistema; aqui solo se
- * leen los campos y se muestra el mensaje cuando algo no es valido.
- */
 public class FormularioProveedorController {
 
     @FXML
@@ -39,7 +34,6 @@ public class FormularioProveedorController {
         gestor = App.getGestor();
     }
 
-    /** Prepara el formulario para registrar un proveedor nuevo. */
     public void prepararNuevo() {
         proveedor = null;
         lblTitulo.setText("Nuevo proveedor");
@@ -47,7 +41,6 @@ public class FormularioProveedorController {
         txtCodigo.setDisable(false);
     }
 
-    /** Prepara el formulario para modificar un proveedor existente (el codigo no se cambia). */
     public void prepararEdicion(Proveedor existente) {
         proveedor = existente;
         lblTitulo.setText("Modificar proveedor");
@@ -61,8 +54,6 @@ public class FormularioProveedorController {
     public boolean isGuardado() {
         return guardado;
     }
-
-    /** Proveedor que se creo o modifico (null si el usuario cancelo). */
     public Proveedor getProveedor() {
         return guardado ? proveedor : null;
     }
