@@ -51,6 +51,7 @@ public class GestorSistema {
         if (nuevo == null || nuevo.getCodigo() == null || nuevo.getCodigo().isBlank()) {
             throw new IllegalArgumentException("El proveedor debe tener un código válido.");
         }
+        validarDatosProveedor(nuevo.getNombre(), nuevo.getTelefono(), nuevo.getCorreo());
         for (Proveedor p: proveedores) {
             if (p.getCodigo().equalsIgnoreCase(nuevo.getCodigo().trim())) {
                 throw new IllegalArgumentException("Ya existe un proveedor con el código: " + nuevo.getCodigo());
@@ -67,6 +68,188 @@ public class GestorSistema {
             }
         }
         return activos;
+    }
+
+       public List<Proveedor> buscarProveedores(String texto) {
+        String filtro = (texto == null) ? "" : texto.trim().toLowerCase();
+        List<Proveedor> resultado = new ArrayList<>();
+        for (Proveedor p : proveedores) {
+            if (filtro.isEmpty()
+                    || contiene(p.getCodigo(), filtro)
+                    || contiene(p.getNombre(), filtro)
+                    || contiene(p.getTelefono(), filtro)
+                    || contiene(p.getCorreo(), filtro)) {
+                resultado.add(p);
+            }
+        }
+        return resultado;
+    }
+
+    private boolean contiene(String campo, String filtro) {
+        return campo != null && campo.toLowerCase().contains(filtro);
+    }
+
+    public Proveedor buscarProveedorDeServicio(Servicio servicio) {
+        if (servicio == null) {
+            return null;
+        }
+        for (Proveedor p : proveedores) {
+            for (Servicio s : p.getServicios()) {
+                if (s == servicio) {
+                    return p;
+                }
+            }
+        }
+        return null;
+    }
+
+    public void modificarProveedor(Proveedor proveedor, String nombre, String telefono, String correo)
+            throws IllegalArgumentException {
+        if (proveedor == null) {
+            throw new IllegalArgumentException("No hay un proveedor seleccionado.");
+        }
+        validarDatosProveedor(nombre, telefono, correo);
+        proveedor.setNombre(nombre.trim());
+        proveedor.setTelefono(telefono == null ? "" : telefono.trim());
+        proveedor.setCorreo(correo == null ? "" : correo.trim());
+    }
+
+    private void validarDatosProveedor(String nombre, String telefono, String correo) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("Escriba el nombre o razón social del proveedor.");
+        }
+        boolean sinTelefono = telefono == null || telefono.isBlank();
+        boolean sinCorreo = correo == null || correo.isBlank();
+        if (sinTelefono && sinCorreo) {
+            throw new IllegalArgumentException("Escriba al menos un teléfono o un correo de contacto.");
+        }
+    }
+
+    public void darDeBajaProveedor(Proveedor proveedor) throws IllegalArgumentException {
+        if (proveedor == null) {
+            throw new IllegalArgumentException("No hay un proveedor seleccionado.");
+        }
+        if (!proveedor.isActivo()) {
+            throw new IllegalArgumentException("El proveedor ya está dado de baja.");
+        }
+        proveedor.setActivo(false);
+    }
+
+    public void reactivarProveedor(Proveedor proveedor) throws IllegalArgumentException {
+        if (proveedor == null) {
+            throw new IllegalArgumentException("No hay un proveedor seleccionado.");
+        }
+        if (proveedor.isActivo()) {
+            throw new IllegalArgumentException("El proveedor ya está activo.");
+        }
+        proveedor.setActivo(true);
+    }
+
+    public String generarCodigoProveedor() {
+        int numero = proveedores.size() + 1;
+        String codigo = String.format("PRV-%03d", numero);
+        while (existeCodigoProveedor(codigo)) {
+            numero++;
+            codigo = String.format("PRV-%03d", numero);
+        }
+        return codigo;
+    }
+
+    private boolean existeCodigoProveedor(String codigo) {
+        for (Proveedor p : proveedores) {
+            if (p.getCodigo().equalsIgnoreCase(codigo)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void agregarServicio(Proveedor proveedor, Servicio nuevo) throws IllegalArgumentException {
+        if (proveedor == null) {
+            throw new IllegalArgumentException("Seleccione el proveedor al que pertenece el servicio.");
+        }
+        if (nuevo == null || nuevo.getCodigo() == null || nuevo.getCodigo().isBlank()) {
+            throw new IllegalArgumentException("El servicio debe tener un código válido.");
+        }
+        validarDatosServicio(nuevo.getDescripcion(), nuevo.getCategoria(),
+                nuevo.getCostoUnitario(), nuevo.getUnidadCobro());
+        if (existeCodigoServicio(nuevo.getCodigo().trim())) {
+            throw new IllegalArgumentException("Ya existe un servicio con el código: " + nuevo.getCodigo());
+        }
+        proveedor.agregarServicio(nuevo);
+    }
+
+    public void modificarServicio(Servicio servicio, String descripcion, CategoriaServicio categoria,
+            double costo, UnidadCobro unidad) throws IllegalArgumentException {
+        if (servicio == null) {
+            throw new IllegalArgumentException("No hay un servicio seleccionado.");
+        }
+        validarDatosServicio(descripcion, categoria, costo, unidad);
+        servicio.setDescripcion(descripcion.trim());
+        servicio.setCategoria(categoria);
+        servicio.setCostoUnitario(costo);
+        servicio.setUnidadCobro(unidad);
+    }
+
+    private void validarDatosServicio(String descripcion, CategoriaServicio categoria,
+            double costo, UnidadCobro unidad) {
+        if (descripcion == null || descripcion.isBlank()) {
+            throw new IllegalArgumentException("Escriba la descripción del servicio.");
+        }
+        if (categoria == null) {
+            throw new IllegalArgumentException("Seleccione la categoría del servicio.");
+        }
+        if (unidad == null) {
+            throw new IllegalArgumentException("Seleccione la unidad de cobro del servicio.");
+        }
+        if (costo <= 0) {
+            throw new IllegalArgumentException("El costo unitario debe ser mayor que cero.");
+        }
+    }
+
+    public void darDeBajaServicio(Servicio servicio) throws IllegalArgumentException {
+        if (servicio == null) {
+            throw new IllegalArgumentException("No hay un servicio seleccionado.");
+        }
+        if (!servicio.isActivo()) {
+            throw new IllegalArgumentException("El servicio ya está dado de baja.");
+        }
+        servicio.setActivo(false);
+    }
+
+    public void reactivarServicio(Servicio servicio) throws IllegalArgumentException {
+        if (servicio == null) {
+            throw new IllegalArgumentException("No hay un servicio seleccionado.");
+        }
+        if (servicio.isActivo()) {
+            throw new IllegalArgumentException("El servicio ya está activo.");
+        }
+        servicio.setActivo(true);
+    }
+
+    public String generarCodigoServicio() {
+        int total = 0;
+        for (Proveedor p : proveedores) {
+            total += p.getServicios().size();
+        }
+        int numero = total + 1;
+        String codigo = String.format("SRV-%03d", numero);
+        while (existeCodigoServicio(codigo)) {
+            numero++;
+            codigo = String.format("SRV-%03d", numero);
+        }
+        return codigo;
+    }
+
+    private boolean existeCodigoServicio(String codigo) {
+        for (Proveedor p : proveedores) {
+            for (Servicio s : p.getServicios()) {
+                if (s.getCodigo() != null && s.getCodigo().equalsIgnoreCase(codigo)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     //Eventos y Reglas del Negocio
