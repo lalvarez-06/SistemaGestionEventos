@@ -5,7 +5,6 @@ package clases;
  * @author luisa
  */
 
-package clases;
 
 public enum UnidadCobro {
 
