@@ -3,12 +3,17 @@ package sistemaGestionEventos;
 import clases.Evento;
 import clases.GestorSistema;
 import clases.TipoEvento;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -16,6 +21,7 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 /**
  *
@@ -115,10 +121,23 @@ public class ReporteriaController {
         }
     }
 
-    @FXML
+    /*@FXML
     private void volver() {
-        // Aquí regresas a tu pantalla principal (primary.fxml) conservando 'gestor'
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/vista/Principal.fxml")); // ajusta la ruta de tu FXML
+            Parent root = loader.load();
+
+            PrimaryController primaryController = loader.getController();
+            primaryController.setGestor(this.gestor); // pasa la misma instancia
+
+            Stage stage = (Stage) ((Node) dpFechaInicio).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestión de Eventos");
+            stage.show();
+        } catch (IOException e) {
+            mostrarAlerta("No se pudo volver a la pantalla principal: " + e.getMessage());
+        }
+    }*/
 
     private void mostrarAvisoVacio(String mensaje) {
         lblMensajeVacio.setText(mensaje);
