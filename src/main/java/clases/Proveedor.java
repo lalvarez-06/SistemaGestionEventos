@@ -68,7 +68,7 @@ public class Proveedor {
         return servicios;
     }
 
-    public void setServicios(ArrayList<Servicio> servicios) {
+    public void setServicios(List<Servicio> servicios) {
         this.servicios = servicios;
     }
 
