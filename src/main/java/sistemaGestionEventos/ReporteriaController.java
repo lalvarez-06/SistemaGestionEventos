@@ -60,6 +60,7 @@ public class ReporteriaController {
 
     @FXML
     public void initialize() {
+        this.gestor = App.getGestor();
         colNombreEvento.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colFechaEvento.setCellValueFactory(cellData ->
             new ReadOnlyObjectWrapper<>(
@@ -121,23 +122,14 @@ public class ReporteriaController {
         }
     }
 
-    /*@FXML
+    @FXML
     private void volver() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/vista/Principal.fxml")); // ajusta la ruta de tu FXML
-            Parent root = loader.load();
-
-            PrimaryController primaryController = loader.getController();
-            primaryController.setGestor(this.gestor); // pasa la misma instancia
-
-            Stage stage = (Stage) ((Node) dpFechaInicio).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Gestión de Eventos");
-            stage.show();
-        } catch (IOException e) {
-            mostrarAlerta("No se pudo volver a la pantalla principal: " + e.getMessage());
+            App.setRoot("primary");
+        } catch (Exception ex) {
+            mostrarAlerta("No se pudo volver a la pantalla principal: " + ex.getMessage());
         }
-    }*/
+    }
 
     private void mostrarAvisoVacio(String mensaje) {
         lblMensajeVacio.setText(mensaje);

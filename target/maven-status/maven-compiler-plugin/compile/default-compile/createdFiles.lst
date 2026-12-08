@@ -9,5 +9,9 @@ clases\UnidadCobro.class
 clases\GestorSistema.class
 clases\Proveedor.class
 module-info.class
+clases\GestorSistema$ResumenTipoEvento.class
+sistemaGestionEventos\PrimaryController$1.class
+sistemaGestionEventos\ReporteriaController.class
 clases\Evento.class
 clases\CategoriaServicio.class
+clases\GestorArchivos.class

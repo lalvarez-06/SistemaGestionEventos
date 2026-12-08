@@ -1,0 +1,17 @@
+PROVEEDOR|PRV-001|Banquetes Delicias S.A.|9988-7766|contacto@delicias.hn|true
+SERVICIO|PRV-001|SRV-001|Buffet Ejecutivo 3 Tiempos|ALIMENTACION|350.00|POR_INVITADO|true
+PROVEEDOR|PRV-002|Sonido e Iluminación Pro|8877-6655|info@sonidopro.hn|true
+SERVICIO|PRV-002|SRV-002|Alquiler Equipo Audio DJ|SONIDO_LUCES|1200.00|POR_HORA|true
+PROVEEDOR|PRV-003|Decoraciones Elegancia|3344-5566|ventas@elegancia.hn|true
+SERVICIO|PRV-003|SRV-003|Montaje Floral y Centros de Mesa|DECORACION|4500.00|POR_EVENTO|true
+PROVEEDOR|PRV-004|Salón Imperial Eventos|2233-4455|reservas@imperial.hn|true
+SERVICIO|PRV-004|SRV-004|Alquiler Salón Principal|LOCAL|2500.00|POR_HORA|true
+EVENTO|EVT-001|Cena Navideña Corporativa|Inversiones Atlántida|inversiones@atlantida.com|CORPORATIVO|18/12/2026 20:00|5|Palacio Real|80|CONFIRMADO
+LINEA|EVT-001|SRV-001|Banquetes Delicias S.A.|Buffet Ejecutivo 3 Tiempos|POR_INVITADO|350.00|80
+LINEA|EVT-001|SRV-002|Sonido e Iluminación Pro|Alquiler Equipo Audio DJ|POR_HORA|1200.00|5
+EVENTO|EVT-002|Boda Familia Martínez-López|Carlos Martínez|9751-6542|BODA|24/01/2027 17:30|6|Hotel Clarion|120|COTIZADO
+LINEA|EVT-002|SRV-001|Banquetes Delicias S.A.|Buffet Ejecutivo 3 Tiempos|POR_INVITADO|350.00|120
+LINEA|EVT-002|SRV-003|Decoraciones Elegancia|Montaje Floral y Centros de Mesa|POR_EVENTO|4500.00|1
+LINEA|EVT-002|SRV-004|Salón Imperial Eventos|Alquiler Salón Principal|POR_HORA|2500.00|6
+EVENTO|EVT-003|Conferencia Anual Tech|Asociación de Ingenieros|contacto@ascningenieros.com|CORPORATIVO|22/12/2026 11:15|4|Salon de Conferencias Artemisa|50|CANCELADO
+LINEA|EVT-003|SRV-004|Salón Imperial Eventos|Alquiler Salón Principal|POR_HORA|2500.00|4

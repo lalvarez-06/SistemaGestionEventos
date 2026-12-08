@@ -54,7 +54,7 @@ public class PrimaryController {
     private String pantallaDetalle = "detalleEvento";
     private String pantallaRegistroEvento = "registroEvento";
     private String pantallaProveedores = "proveedores";
-    private String pantallaReporteria = "reporteria";
+    private String pantallaReporteria = "secondary";
 
     @FXML
     private void initialize() {
