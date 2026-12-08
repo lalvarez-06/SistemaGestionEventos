@@ -137,7 +137,7 @@ public class Evento {
     }
     
     public double calcularISV(){
-        return calcularSubtotal() * TASA_ISV;
+        return Math.round(calcularSubtotal() * TASA_ISV * 100.0) / 100.0;
     }
     
     public double calcularTotal(){
