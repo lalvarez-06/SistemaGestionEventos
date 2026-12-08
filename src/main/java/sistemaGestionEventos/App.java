@@ -20,7 +20,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         boolean cargaCorrecta = cargarDatos();
-        scene = new Scene(loadFXML("primary"), 900, 520);
+        scene = new Scene(loadFXML("primary"), 1000, 600);
         stage.setTitle("Gestión de Eventos");
         stage.setScene(scene);
         stage.setOnCloseRequest(evento -> guardarDatos());
